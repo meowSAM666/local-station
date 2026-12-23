@@ -1,7 +1,7 @@
 // Clear voices for Clipforge. Runs on this device, in the background, so the page stays smooth.
 import * as ort from './voice-ort.mjs';
 import {phonemize} from './voice-phon.js';
-const V={"af_heart": 837, "af_bella": 411, "af_nicole": 592, "bf_emma": 202, "af_sky": 783, "am_michael": 518, "am_puck": 641, "am_fenrir": 547, "am_onyx": 328, "bm_george": 890},SR=22050,CACHE='station-voice-1';let S=null;
+const V={"af_heart": 310, "af_bella": 40, "af_nicole": 276, "bf_emma": 411, "af_sky": 14, "af_sarah": 160, "af_nova": 59, "af_kore": 345, "af_jessica": 745, "am_michael": 49, "am_puck": 814, "am_fenrir": 3, "am_onyx": 431, "bm_george": 870, "am_adam": 808, "am_eric": 70, "am_liam": 641},SR=22050,CACHE='station-voice-1';let S=null;
 ort.env.wasm.wasmPaths={mjs:new URL('./voice-ort-simd.mjs',import.meta.url).href,wasm:new URL('./voice-ort-simd.wasm',import.meta.url).href};ort.env.wasm.numThreads=self.crossOriginIsolated?Math.min(4,navigator.hardwareConcurrency||2):1;
 async function grab(name,say){const u=new URL(name,import.meta.url).href;let c=null;try{c=await caches.open(CACHE);const h=await c.match(u);if(h)return h.arrayBuffer()}catch(e){}
   for(let k=0;;k++)try{const r=await fetch(u);if(!r.ok)throw Error('download '+r.status);const tot=39623553,rd=r.body.getReader(),ch=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;say(Math.min(1,got/tot))}if(got<tot*.98)throw Error('download stopped early');const b=new Blob(ch);if(c)try{await c.put(u,new Response(b))}catch(e){}return b.arrayBuffer()}catch(e){if(k>2)throw e;await new Promise(r=>setTimeout(r,1200*(k+1)))}}
