@@ -1,3 +1,5 @@
 People: MakeHuman core assets (CC0).
 Movement: Carnegie Mellon University Motion Capture Database, mocap.cs.cmu.edu (free to use), created with funding from NSF EIA-0196217.
 3D library: three.js (MIT).
+Mouth shapes for English words: TalkingHead by Mika Suominen (MIT License).
+Bouncing and falling worked out with Rapier (Apache License 2.0).
