@@ -3005,3 +3005,7 @@ OTHER DEALINGS IN THE SOFTWARE.
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+Kokoro-82M v1.0 (int8 file from thewh1teagle/kokoro-onnx): Clipforge's natural voices. Licence: Apache-2.0
+phonemizer.js: how words are said, for the voices. Licence: Apache-2.0
+eSpeak NG (inside phonemizer.js): how words are said, unchanged. Licence: GPL-3.0-or-later. Source: https://github.com/espeak-ng/espeak-ng
